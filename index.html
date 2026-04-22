@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="bayside-breeze.mp3">
+</audio>
+<audio id="romanticMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+<audio id="happyMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3">
+</audio>
+<audio id="partyMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-dance.mp3">
+</audio>
+<audio id="clickSound">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+</audio>
+<audio id="cutSound">
+  <source src="https://www.soundjay.com/misc/sounds/cut.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+  <div class="front-background">
+    <span class="front-sparkle" style="--x: 8%; --y: 20%; --size: 12px; --delay: 0s;"></span>
+    <span class="front-sparkle" style="--x: 28%; --y: 12%; --size: 10px; --delay: 1.2s;"></span>
+    <span class="front-sparkle" style="--x: 15%; --y: 60%; --size: 16px; --delay: 0.8s;"></span>
+    <span class="front-sparkle" style="--x: 60%; --y: 18%; --size: 10px; --delay: 2s;"></span>
+    <span class="front-sparkle" style="--x: 75%; --y: 40%; --size: 14px; --delay: 1.6s;"></span>
+    <span class="front-sparkle" style="--x: 42%; --y: 72%; --size: 8px; --delay: 1s;"></span>
+    <span class="front-sparkle" style="--x: 85%; --y: 70%; --size: 12px; --delay: 0.4s;"></span>
+    <span class="front-sparkle" style="--x: 52%; --y: 50%; --size: 10px; --delay: 2.4s;"></span>
+  </div>
+  <h1>🎉 Happy Birthday 💖</h1>
+  <button onclick="nextScreen(1.5)">Start</button>
+  <div class="dancing-characters">
+    <div class="dancer">💃</div>
+    <div class="dancer">🕺</div>
+    <div class="dancer">🎉</div>
+    <div class="dancer">🎊</div>
+    <div class="dancer">🎈</div>
+  </div>
+</div>
+
+<!-- Romantic Birthday Note -->
+<div class="screen" id="screen1_5">
+  <div class="floral-border">
+    <span class="flower-top">🌹</span>
+    <span class="flower-top-right">🌸</span>
+    <span class="flower-bottom">🌷</span>
+    <span class="flower-bottom-right">🌺</span>
+  </div>
+  
+  <div class="birthday-note-container">
+    <h2 class="note-title">💝 A Special Message 💝</h2>
+    <div class="note-content">
+      <p>On this beautiful day, I want you to know how special you are to me.</p>
+      <p>Your smile lights up my world, and your presence fills my heart with joy.</p>
+      <p>You deserve all the happiness in the universe.</p>
+      <p>Thank you for being the amazing person you are.</p>
+      <p class="highlight">Happy Birthday! 🎂💖</p>
+    </div>
+    <div class="heart-animation">
+      <span class="floating-heart">❤️</span>
+      <span class="floating-heart">💖</span>
+      <span class="floating-heart">💕</span>
+      <span class="floating-heart">💗</span>
+      <span class="floating-heart">💓</span>
+    </div>
+  </div>
+  
+  <button onclick="nextScreen(2)" class="note-button">Continue 💕</button>
+</div>
+
+<!-- Memories -->
+<div class="screen" id="screen2">
+  <h2>📸 Memories</h2>
+  <div class="slideshow">
+    <div class="slides">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.21 PM.jpeg" alt="Memory 1" class="slide active">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.22 PM (1).jpeg" alt="Memory 2" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.22 PM.jpeg" alt="Memory 3" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.23 PM (1).jpeg" alt="Memory 4" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.23 PM (2).jpeg" alt="Memory 5" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.23 PM.jpeg" alt="Memory 6" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.24 PM (1).jpeg" alt="Memory 7" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.24 PM.jpeg" alt="Memory 8" class="slide">
+      <img src="images/WhatsApp Image 2026-04-21 at 7.48.21 PM.jpeg" alt="Memory 9" class="slide">
+    </div>
+  </div>
+  <div class="slideshow-buttons">
+    <button class="prev" onclick="changeSlide(-1)">❮ Prev</button>
+    <button class="next" onclick="changeSlide(1)">Next ❯</button>
+    <button onclick="nextScreen(3)">Next Page</button>
+  </div>
+</div>
+
+<!-- Video -->
+<div class="screen" id="screen3">
+  <video id="backgroundVideo" class="video-bg" autoplay muted playsinline preload="auto">
+    <source src="images/background-stars.mp4" type="video/mp4">
+  </video>
+  <h2>🎥 Our Video</h2>
+  <div class="video-container">
+    <video controls class="foreground-video">
+      <source src="video/WhatsApp Video 2026-04-21 at 7.47.03 PM.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button onclick="nextScreen(5)">Next</button>
+</div>
+
+<!-- Kitty Game -->
+<div class="screen" id="screen5">
+  <h2>🐱 Kitty Love Game 💖</h2>
+  <p>Catch the hearts and avoid the broken ones!</p>
+  <button onclick="startKittyGame()">Start Playing 🐾</button>
+</div>
+
+<!-- Game Area -->
+<div class="screen" id="screen6">
+  <div class="game-stars"></div>
+  <div class="game-sparkles"></div>
+  <h2>🐱 Catch the Love! 💕</h2>
+  <div id="gameInfo">
+    <span class="score-display">Score: <span id="score">0</span></span> | <span class="lives-display">Lives: <span id="lives">3</span></span> | <span class="combo-display">Combo: <span id="combo">0</span></span>
+  </div>
+  <div class="game-layout">
+    <div class="kitty-card">
+      <div class="kitty-card-image"></div>
+      <div class="kitty-card-text">
+        <h3>🐱 Kitty Love</h3>
+        <p>Catch hearts, avoid broken items, and build combos!</p>
+      </div>
+    </div>
+    <div id="gameArea" class="kitty-game-area"></div>
+  </div>
+  <button onclick="stopKittyGame(); nextScreen(5)">⬅ Back</button>
+  <button onclick="stopKittyGame(); nextScreen(7)" style="margin-left: 20px;">Next: Cut the Cake 🎂</button>
+</div>
+
+<!-- Cake -->
+<div class="screen cake-screen" id="screen7">
+  <h2>🎂 Happy Birthday! Cut the Cake 💖</h2>
+  <div class="cake-container">
+    <div class="cake-wrapper">
+      <div id="cake" class="cake-image"></div>
+      <div class="cake-candles">
+        <div class="candle" id="candle1">🕯️</div>
+        <div class="candle" id="candle2">🕯️</div>
+        <div class="candle" id="candle3">🕯️</div>
+      </div>
+      <div class="cake-flames">
+        <div class="flame" id="flame1">🔥</div>
+        <div class="flame" id="flame2">🔥</div>
+        <div class="flame" id="flame3">🔥</div>
+      </div>
+      <div class="cutting-knife" id="knife">🔪</div>
+      <div class="cut-line" id="cutLine"></div>
+      <div class="cake-sparkles" id="cakeSparkles"></div>
+    </div>
+    <div class="cake-instructions">
+      <p>Drag the knife over the cake to cut it, then click on each flame to blow out the candles!</p>
+    </div>
+  </div>
+</div>
+
+<!-- Question Screen -->
+<div class="screen" id="screen7_5">
+  <div class="question-container">
+    <h2>💕 Do you love me? 💕</h2>
+    <div class="answer-buttons">
+      <button onclick="handleYesClick()" class="yes-button">Yes 💖</button>
+      <button onclick="handleNoClick()" class="no-button">No 💔</button>
+    </div>
+  </div>
+</div>
+
+<!-- No Video Screen -->
+<div class="screen" id="screen7_6">
+  <div class="cry-container">
+    <img src="https://cdn3.emoji.gg/emojis/45794-anya-crying.png" alt="Crying Anya" class="crying-image">
+    <button id="backToQuestion" onclick="nextScreen(7.5)">Go Back 😢</button>
+  </div>
+</div>
+
+<!-- Final -->
+<div class="screen final-screen" id="screen8">
+  <div class="letter">
+    <h1>💖 My Dearest Love 💖</h1>
+    <p>Happy Birthday to the most amazing person in my life!</p>
+    <p>You make every day brighter with your smile and love.</p>
+    <p>May this year bring you all the happiness you deserve.</p>
+    <p>I love you more than words can say. Forever yours! 💕</p>
+    <p>I Know U Don't love Me but Evenif not in thislife,you will be mine in next</p>
+    <p>thank you for always being there for me </p>
+    <p class="signature">With all my heart,</p>
+    <p class="signature">Your someone </p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
